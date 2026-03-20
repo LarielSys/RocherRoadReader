@@ -1,0 +1,25 @@
+# OS/editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Node
+node_modules/
+
+# Java/Gradle
+.gradle/
+**/build/
+
+# Local runtime data
+**/local-storage/
+
+# Large model/artifact files
+*.zip
+*.pt

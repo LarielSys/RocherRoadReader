@@ -1,0 +1,178 @@
+body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f4f6f8;
+      margin: 0;
+      padding: 40px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      max-width: 1000px;
+      width: 100%;
+      padding: 2rem;
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .fade-in {
+      animation: fadeIn 0.5s ease-in forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #eee;
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+    }
+
+    .header h2 {
+      margin: 0;
+      font-size: 24px;
+      color: #333;
+    }
+
+    .grid-container {
+      display: grid;
+      grid-template-columns: 1.8fr 1.2fr; /* Ajusto las proporciones para más espacio */
+      column-gap: 2rem; /* Reduzco el gap para dar más espacio */
+      row-gap: 1.5rem;
+    }
+
+    /* Cada fila: label e input en línea */
+    .form-group {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    /* Estilo especial para form-group-inline (subtramo y seccionamiento) */
+    .form-group-inline {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    /* Label con ancho fijo */
+    .form-group label,
+    .form-group-inline label {
+      font-weight: 600;
+      color: #444;
+      width: 180px;
+      margin-top: 10px;
+      flex-shrink: 0;
+    }
+
+    /* Inputs y selects generales */
+    .form-group input,
+    .form-group select {
+      padding: 0.5rem;
+      font-size: 1rem;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      height: 40px;
+      box-sizing: border-box;
+    }
+
+    /* Contenedor especial para inputs múltiples */
+    .form-group-inline .inputs-container {
+      display: flex;
+      gap: 0.5rem;
+      flex: 1;
+      align-items: flex-start;
+      max-width: 300px; /* Limita el ancho total */
+    }
+
+    /* Inputs múltiples en línea (subtramo y seccionamiento) */
+    .form-group-inline input {
+      padding: 0.5rem;
+      font-size: 1rem;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      height: 40px;
+      box-sizing: border-box;
+      flex: 1;
+      min-width: 100px;
+      max-width: 140px; /* Limita el ancho máximo de cada input */
+    }
+
+    /* Contenedor para input + error debajo */
+    .input-wrapper {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      max-width: 400px;
+      position: relative;
+      min-height: 60px;
+    }
+
+    /* Contenedor para inputs múltiples con errores */
+    .input-wrapper-inline {
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      min-height: 60px;
+      flex: 1;
+    }
+
+    /* Estilo del error */
+    .input-wrapper small.text-danger,
+    .input-wrapper-inline small.text-danger {
+      color: red;
+      font-size: 0.875rem;
+      margin-top: 4px;
+      min-height: 1.2em;
+    }
+
+    /* Botones */
+    .buttons {
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: center;
+      margin-top: 2rem;
+    }
+
+    .btn-primary {
+      background-color: #007bff;
+      color: white;
+      padding: 10px 30px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: #0056b3;
+    }
+
+    /* Responsive: una sola columna */
+    @media (max-width: 768px) {
+      .grid-container {
+        grid-template-columns: 1fr;
+      }
+
+      .form-group label,
+      .form-group-inline label {
+        width: 140px;
+      }
+
+      .form-group-inline .inputs-container {
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .form-group-inline input {
+        max-width: 100%;
+      }
+    }

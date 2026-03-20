@@ -1,0 +1,280 @@
+/* Reset y estilos base */
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f4f6f8;
+  margin: 0;
+  padding: 40px;
+  display: flex;
+  justify-content: center;
+}
+
+/* Animaciones */
+.fade-in {
+  animation: fadeIn 0.5s ease-in forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Container principal */
+.container {
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+  max-width: 700px;
+  width: 95%;
+  padding: 30px;
+  box-sizing: border-box;
+  margin: 0 auto 20px auto;
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #eee;
+  padding-bottom: 15px;
+  margin-bottom: 25px;
+}
+
+.header h2 {
+  margin: 0;
+  font-size: 24px;
+  color: #333;
+  font-weight: 600;
+}
+
+.required-note {
+  color: #666;
+  font-size: 14px;
+  margin: 0;
+  font-style: italic;
+}
+
+/* Form fields */
+.form-group {
+  margin-bottom: 20px;
+}
+
+.full-width {
+  width: 100%;
+  margin-bottom: 1rem;
+}
+
+/* File card */
+.file-card {
+  margin: 20px 0;
+  border-radius: 8px !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+}
+
+.file-card mat-card-title {
+  color: #333;
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+/* CSS para alinear el botón a la derecha sin cambiar HTML */
+.file-card mat-card-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.file-card button[mat-stroked-button] {
+  align-self: flex-end;
+  margin-top: 15px;
+}
+
+/* Drop area */
+.drop-area {
+  border: 2px dashed #90caf9;
+  border-radius: 8px;
+  padding: 30px;
+  text-align: center;
+  margin-bottom: 15px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background-color: #fafafa;
+}
+
+.drop-area:hover {
+  border-color: #2196f3;
+  background-color: #f0f8ff;
+}
+
+.drop-area.dragging {
+  border-color: #2196f3;
+  background-color: #e3f2fd;
+  transform: scale(1.02);
+}
+
+.drop-area p {
+  color: #666;
+  margin: 0;
+  font-size: 16px;
+}
+
+/* ZIP file display */
+.zip-file-box {
+  display: flex;
+  align-items: center;
+  gap: 8px; /* Reducido de 12px */
+  padding: 8px 12px; /* Reducido de 15px */
+  background-color: #e8f5e8;
+  border: 1px solid #4caf50;
+  border-radius: 6px; /* Reducido de 8px */
+  margin: 8px 0; /* Reducido de 10px */
+  transition: background-color 0.2s ease;
+  max-width: 300px; /* Limita el ancho máximo */
+  width: fit-content; /* Solo ocupa el espacio necesario */
+}
+
+.zip-file-box:hover {
+  background-color: #dcedc8;
+}
+
+.zip-file-box mat-icon {
+  color: #4caf50;
+}
+
+.zip-file-box span {
+  flex: 1;
+  color: #333;
+  font-weight: 500;
+}
+
+/* Mensajes */
+.success-message {
+  display: block;
+  color: #2e7d32;
+  background-color: #e8f5e8;
+  border-left: 4px solid #4caf50;
+  padding: 12px 16px;
+  margin: 15px 0;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.text-danger {
+  display: block;
+  color: #c62828;
+  background-color: #ffebee;
+  border-left: 4px solid #f44336;
+  padding: 12px 16px;
+  margin: 15px 0;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Progress bar personalizada */
+mat-progress-bar {
+  margin: 20px 0;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+/* Botones */
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 30px;
+  padding-top: 20px;
+}
+
+button[mat-icon-button][disabled] {
+  opacity: 0.1;        /* Hace el botón más transparente */
+  pointer-events: none; /* No responde a clicks (ya lo hace disabled pero por si acaso) */
+}
+
+.buttons button {
+  min-width: 120px;
+  height: 40px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Spinner personalizado para loading */
+.loading-spinner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 20px 0;
+  color: #666;
+  font-size: 14px;
+}
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #e0e0e0;
+  border-top-color: #2196f3;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  body {
+    padding: 20px;
+  }
+  
+  .container {
+    padding: 15px;
+  }
+  
+  .header {
+    flex-direction: column;
+    text-align: center;
+    gap: 15px;
+  }
+  
+  .header img {
+    height: 80px !important;
+  }
+  
+  .buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .buttons button {
+    width: 100%;
+    max-width: 200px;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 10px;
+  }
+  
+  .drop-area {
+    padding: 20px;
+  }
+  
+  .drop-area p {
+    font-size: 14px;
+  }
+  
+  .header h2 {
+    font-size: 20px;
+  }
+}

@@ -1,0 +1,164 @@
+/* ----------- BASE RESPONSIVA COMÚN PARA TODOS LOS COMPONENTES ----------- */
+
+/* Tipografía base y reset simple */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #333;
+  margin: 0;
+  padding: 0;
+  background-color: #f4f6f8;
+}
+
+/* Contenedor principal que limita ancho y centra contenido */
+.container {
+  margin: 0 auto;
+  padding: 20px 15px;
+  box-sizing: border-box;
+  width: 100%;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* Layout base para formularios y secciones */
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.form-row.single-column {
+  grid-template-columns: 1fr;
+}
+
+/* Botones */
+button {
+  cursor: pointer;
+  font-weight: 600;
+  border-radius: 6px;
+  padding: 10px 20px;
+  border: none;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
+}
+
+button.primary {
+  background-color: #007bff;
+  color: white;
+}
+
+button.primary:hover {
+  background-color: #0056b3;
+  box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+button.secondary {
+  background-color: #6c757d;
+  color: white;
+}
+
+button.secondary:hover {
+  background-color: #5a6268;
+  transform: translateY(-2px);
+}
+
+/* Mensajes */
+.message-success {
+  background-color: #d4edda;
+  border: 1px solid #c3e6cb;
+  color: #155724;
+  padding: 12px 16px;
+  border-radius: 6px;
+  margin: 15px 0;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.message-error {
+  background-color: #f8d7da;
+  border: 1px solid #f5c6cb;
+  color: #721c24;
+  padding: 12px 16px;
+  border-radius: 6px;
+  margin: 15px 0;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+/* Animaciones base */
+.fade-in {
+  animation: fadeIn 0.5s ease-in forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Helpers para mostrar/ocultar según pantalla */
+.hide-mobile {
+  display: block;
+}
+
+.hide-desktop {
+  display: none;
+}
+
+/* RESPONSIVE BREAKPOINTS */
+
+/* Tablets grandes (1024px y menores) */
+@media (max-width: 1024px) {
+  .form-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Tablets pequeñas (768px y menores) */
+@media (max-width: 768px) {
+  .container {
+    padding: 15px 10px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  /* Mostrar contenido adaptado */
+  .hide-mobile {
+    display: block;
+  }
+
+  .hide-desktop {
+    display: none;
+  }
+}
+
+/* Móviles (480px y menores) */
+@media (max-width: 480px) {
+  body {
+    font-size: 14px;
+  }
+
+  .container {
+    padding: 10px 8px;
+  }
+
+  button {
+    padding: 10px;
+    font-size: 13px;
+  }
+
+  /* En móviles, ocultar elementos no esenciales y mostrar versión móvil */
+  .hide-mobile {
+    display: none;
+  }
+
+  .hide-desktop {
+    display: block;
+  }
+}

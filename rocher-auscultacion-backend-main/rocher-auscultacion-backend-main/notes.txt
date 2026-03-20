@@ -1,0 +1,7 @@
+docker run --name my-mariadb \
+  -e MYSQL_ROOT_PASSWORD=admin123 \
+  -e MYSQL_DATABASE=rocher \
+  -e MYSQL_USER=rocher \
+  -e MYSQL_PASSWORD=admin123 \
+  -p 3306:3306 \
+  -d mariadb:11.4.5

@@ -1,0 +1,342 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body, html {
+  font-family: 'Inter', sans-serif;
+
+}
+.fade-in {
+  animation: fadeIn 0.5s ease-in forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.container {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: row;
+}
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 280px; /* Más ancho para mejor legibilidad */
+  height: 100vh;
+  background: linear-gradient(180deg, #1e293b 0%, #334155 100%); /* Degradado sutil */
+  color: #f1f5f9;
+  padding: 24px 0;
+  box-shadow: 4px 0 24px rgba(0, 0, 0, 0.12);
+  z-index: 1000;
+  overflow-y: auto;
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0 24px 40px 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  letter-spacing: -0.025em;
+}
+
+.logo span {
+  color: #fbbf24; /* Dorado más vibrante */
+  font-weight: 400;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0 16px;
+}
+
+.sidebar li {
+  margin-bottom: 4px;
+}
+
+.sidebar li a {
+  all: unset;
+  color: #cbd5e1;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  padding: 14px 16px;
+  border-radius: 12px;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  letter-spacing: -0.01em;
+}
+
+/* Hover mejorado */
+.sidebar li a:hover {
+  background-color: rgba(59, 130, 246, 0.12);
+  color: #f1f5f9;
+  transform: translateX(4px);
+}
+
+/* Estado activo mejorado */
+.sidebar li.active a {
+  color: #669ef7;
+  background-color: rgba(59, 130, 246, 0.15);
+  font-weight: 600;
+  border-left: 3px solid #3b82f6;
+  margin-left: -3px;
+}
+
+.sidebar li.active a::before {
+  content: '';
+  position: absolute;
+  left: -16px;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(180deg, #3b82f6, #1d4ed8);
+  border-radius: 0 2px 2px 0;
+}
+
+.sidebar .logout {
+  margin-top: 32px;
+  color: #f87171;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 15px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid rgba(248, 113, 113, 0.2);
+}
+
+.sidebar .logout:hover {
+  background-color: rgba(248, 113, 113, 0.1);
+  color: #fca5a5;
+  transform: translateX(4px);
+}
+
+.main {
+  flex: 1;
+  margin-left: 280px; /* Ajustado al nuevo ancho */
+  padding: 32px;
+  background-color: #f5f5f5;
+  width: calc(100% - 280px);
+  min-height: 100vh;
+}
+/* Header */
+.header {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 35px;
+  padding: 12px 16px;
+  background: transparent;   /* 🔄 explícitamente sin fondo */
+  border: none;              /* 🔄 elimina borde */
+  box-shadow: none;          /* 🔄 elimina sombra */
+  border-radius: 0;          /* 🔄 elimina forma de caja */
+}
+
+
+.user-info {
+  font-family: 'Inter', sans-serif; /* Consistente con el resto */
+  font-weight: 500;
+  font-size: 16px;
+  color: #475569;
+  letter-spacing: -0.01em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.user-info {
+  flex-wrap: wrap;
+  word-break: break-word;
+  max-width: 100%;
+}
+
+.user-role {
+  font-family: 'Inter', sans-serif; /* Consistente */
+  font-weight: 700;
+  color: #0f766e;
+  background: rgba(15, 118, 110, 0.1);
+  padding: 4px 12px;
+  border-radius: 25px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 48px;
+  height: 48px;
+  background: white;
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 1100;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.hamburger:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transform: translateY(-1px);
+}
+
+.hamburger-line {
+  width: 20px;
+  height: 2px;
+  background-color: #1e293b;
+  margin: 2px 0;
+  transition: all 0.3s ease;
+  border-radius: 2px;
+}
+
+.hamburger-line.open:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+
+.hamburger-line.open:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger-line.open:nth-child(3) {
+  transform: rotate(-45deg) translate(7px, -6px);
+}
+
+
+.sidebar-overlay {
+  display: block; /* siempre visible para manejar transición */
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.sidebar-overlay.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* Media query para móviles */
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: -280px;
+    height: 100vh;
+    z-index: 1000;
+    transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .sidebar.open {
+    left: 0;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .main {
+    margin-left: 0;
+    width: 100%;
+    padding: 20px 20px 20px 20px; /* Reducido el padding superior */
+  }
+
+  .header {
+    position: absolute; /* 🔄 Cambiado de fixed a absolute para que se mueva con el scroll */
+    top: 16px; /* 🔄 Posición desde el top del contenedor padre */
+    right: 16px; /* 🔄 Pegado a la derecha */
+    left: auto; /* 🔄 No ocupa todo el ancho */
+    width: auto; /* 🔄 Ancho automático */
+    height: 48px; /* 🔄 Misma altura que la hamburguesa */
+    z-index: 950; /* 🔄 Por debajo del sidebar (que tiene z-index: 1000) */
+    margin-bottom: 0; /* 🔄 Sin margen inferior */
+    padding: 0; /* 🔄 Sin padding interno */
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    border-radius: 0;
+    display: flex; /* 🔄 Para centrar verticalmente */
+    align-items: center; /* 🔄 Centra verticalmente */
+  }
+
+  .user-info {
+    background: white; /* 🔄 Fondo blanco para contraste */
+    padding: 8px 12px; /* 🔄 Padding interno */
+    border-radius: 12px; /* 🔄 Bordes redondeados */
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); /* 🔄 Sombra sutil */
+    font-size: 13px; /* 🔄 Tamaño de fuente más pequeño */
+    justify-content: flex-end; /* 🔄 Alinea contenido a la derecha */
+    text-align: right; /* 🔄 Texto alineado a la derecha */
+    white-space: nowrap; /* 🔄 Evita que el texto se rompa en líneas */
+    max-width: calc(100vw - 80px - 32px); /* 🔄 Máximo ancho considerando hamburguesa y márgenes */
+    overflow: hidden; /* 🔄 Oculta overflow */
+    text-overflow: ellipsis; /* 🔄 Añade puntos suspensivos si se corta */
+    flex-wrap: nowrap; /* 🔄 No permite wrap */
+  }
+
+  .user-role {
+    font-size: 9px; /* 🔄 Tamaño más pequeño en móvil */
+    padding: 2px 6px; /* 🔄 Padding más reducido */
+  }
+}
+
+/* Mostrar hamburguesa desde tablets horizontales hacia abajo */
+@media (max-width: 1024px) {
+  .container {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: -280px;
+    height: 100vh;
+    z-index: 1000;
+    transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .sidebar.open {
+    left: 0;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .main {
+    margin-left: 0;
+    width: 100%;
+    padding: 80px 20px 20px 20px;
+  }
+
+  /* Para tablets, mantener el header normal pero con algunos ajustes */
+  .header {
+    margin-bottom: 20px;
+    padding: 12px 16px;
+  }
+
+  .user-info {
+    justify-content: flex-end;
+    text-align: right;
+  }
+}

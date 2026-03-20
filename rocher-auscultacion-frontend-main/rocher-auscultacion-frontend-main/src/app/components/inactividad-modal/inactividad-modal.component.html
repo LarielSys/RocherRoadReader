@@ -1,0 +1,7 @@
+<div *ngIf="showModal" class="modal-overlay">
+  <div class="modal-content">
+    <h2>¿Sigues ahí?</h2>
+    <p>Tu sesión se cerrará automáticamente en <strong>{{ countdown }}</strong> segundos.</p>
+    <button (click)="stayActive()">Sí, sigo aquí</button>
+  </div>
+</div>

@@ -1,0 +1,98 @@
+
+
+<div class="container fade-in">
+  <div class="header">
+    <h2>CARGA DE INSUMOS</h2>
+    <p class="required-note">* Campos obligatorios</p>
+    <img src="assets/imagenes/logo-sin-fondo.png" style="height: 100px;" />
+  </div>
+
+  <form [formGroup]="cargaForm" (ngSubmit)="onSubmit()">
+  <!-- Cliente -->
+  <mat-form-field appearance="outline" class="form-group full-width">
+    <mat-label>Cliente</mat-label>
+    <mat-select formControlName="cliente" (selectionChange)="onClienteChange($event)">
+      <mat-option value="">Seleccionar</mat-option>
+      <mat-option *ngFor="let client of clients" [value]="client.id">{{ client.name }}</mat-option>
+    </mat-select>
+    <mat-error *ngIf="cargaForm.get('cliente')?.touched && cargaForm.get('cliente')?.hasError('required')">
+      Selecciona un cliente
+    </mat-error>
+  </mat-form-field>
+
+  <!-- Proyecto -->
+  <mat-form-field appearance="outline" class="form-group full-width">
+    <mat-label>Proyecto</mat-label>
+    <mat-select formControlName="proyecto" (selectionChange)="onProjectoChange($event)">
+      <mat-option value="">Seleccionar</mat-option>
+      <mat-option *ngFor="let project of projects" [value]="project.id">
+        {{ project.work }} - {{ sectionToDisplay(project.section) }}
+      </mat-option>
+    </mat-select>
+    <mat-error *ngIf="cargaForm.get('proyecto')?.touched && cargaForm.get('proyecto')?.hasError('required')">
+      Selecciona un proyecto
+    </mat-error>
+  </mat-form-field>
+
+  <!-- Archivo ZIP -->
+  <mat-card class="file-card">
+    <mat-card-header>
+      <mat-card-content>*Archivo ZIP</mat-card-content>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="drop-area" (dragover)="onDragOver($event)" (dragleave)="onDragLeave($event)" (drop)="onDrop($event)">
+        <ng-container *ngIf="!zipFileName">
+          <p>Arrastra el archivo ZIP aquí o usa el botón</p>
+        </ng-container>
+        <ng-container *ngIf="zipFileName">
+          <div class="zip-file-box">
+            <mat-icon>description</mat-icon>
+            <span>{{ zipFileName }}</span>
+            <button mat-icon-button color="warn" (click)="resetFile()" matTooltip="Eliminar archivo" [disabled]="isProcessing">
+              <mat-icon>close</mat-icon>
+            </button>
+          </div>
+        </ng-container>
+      </div>
+      <button type="button" mat-stroked-button color="primary" (click)="fileInput.click()" [disabled]="isProcessing">
+        Seleccionar archivo ZIP
+      </button>
+
+      <input type="file" accept=".zip" hidden #fileInput (change)="onFileSelected($event)" />
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Mensajes -->
+  <div *ngIf="successMessage" class="success-message mat-caption text-success" [innerHTML]="successMessage"></div>
+
+  <div *ngIf="showZipError" class="mat-caption text-danger">
+    {{ zipValidationError }}
+  </div>
+  <div *ngIf="showUploadError" class="mat-caption text-danger">
+    {{ errorMessage }}
+  </div>
+
+   
+  <mat-progress-bar *ngIf="isProcessing" mode="indeterminate"></mat-progress-bar>
+   <!--
+<mat-progress-bar
+  *ngIf="isProcessing"
+  mode="determinate"
+  [value]="uploadProgress"
+></mat-progress-bar>
+
+<p *ngIf="isProcessing">{{ uploadProgress }}%</p>-->
+
+
+  <!-- Botones -->
+  <div class="buttons">
+    <button mat-raised-button color="primary" type="submit" [disabled]="isProcessing">
+      Aceptar
+    </button>
+    <button mat-stroked-button color="warn" type="button" (click)="cancelUpload()">
+      Cancelar
+    </button>
+  </div>
+</form>
+
+</div>

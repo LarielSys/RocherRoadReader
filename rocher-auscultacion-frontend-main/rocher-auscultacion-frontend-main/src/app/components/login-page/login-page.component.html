@@ -1,0 +1,68 @@
+<body>
+  <div class="unix-login">
+    <div class="login-container fade-in">
+      <img src="assets/imagenes/logo-sin-fondo.png" alt="Logo" class="login-logo" />
+      <h2 class="login-title">Iniciar sesión</h2>
+      <form
+        class="flex flex-col gap-2"
+        [formGroup]="loginForm"
+        (ngSubmit)="onSubmit()">
+         
+        <!-- Usuario con Angular Material -->
+        <div class="form-group">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Correo o usuario</mat-label>
+            <input 
+              matInput 
+              type="text" 
+              placeholder="Ingrese su correo o usuario"
+              formControlName="username" 
+              required/>
+            <mat-error *ngIf="loginForm.get('username')?.hasError('required') && formSubmitted">
+              Campo obligatorio
+            </mat-error>
+          </mat-form-field>
+        </div>
+         
+        <!-- Contraseña con Angular Material -->
+        <div class="form-group">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Contraseña</mat-label>
+            <input 
+              matInput 
+              [type]="hidePassword ? 'password' : 'text'" 
+              placeholder="Ingrese su contraseña"
+              formControlName="password" 
+              required/>
+            <button 
+              mat-icon-button 
+              matSuffix 
+              type="button"
+              (click)="hidePassword = !hidePassword"
+              [attr.aria-label]="'Hide password'"
+              [attr.aria-pressed]="hidePassword">
+              <mat-icon>{{hidePassword ? 'visibility_off' : 'visibility'}}</mat-icon>
+            </button>
+            <mat-error *ngIf="loginForm.get('password')?.hasError('required') && formSubmitted">
+              Campo obligatorio
+            </mat-error>
+            <mat-error *ngIf="loginForm.get('password')?.hasError('minlength')">
+              Debe tener al menos 6 caracteres
+            </mat-error>
+          </mat-form-field>
+        </div>
+         
+        <!-- Botón con Angular Material -->
+        
+        <!-- Botón azul "Ingresar" -->
+<button type="submit" class="login-button">Ingresar</button>
+
+      </form>
+       
+      <!-- Mantienes tu alerta personalizada -->
+      <div *ngIf="errorMessage" class="alert" [class.alert-error]="!isBlocked" [class.alert-warning]="isBlocked">
+        {{ errorMessage }}
+      </div>
+    </div>
+  </div>
+</body>

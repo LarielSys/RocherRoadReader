@@ -1,0 +1,292 @@
+<div class="container fade-in">
+  <main class="main" *ngIf="canRead">
+
+    <!-- Formulario con estilo conservado -->
+    <div class="form-section" *ngIf="canCreate" #formSection>
+      <h3>USUARIOS</h3>
+      <p class="required-note">* Campos obligatorios</p>
+      <form [formGroup]="userForm" (ngSubmit)="onSubmit()" class="user-form" #form="ngForm">
+
+        <!-- Primera fila: 5 campos -->
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="form-field">
+            <mat-label>Nombre</mat-label>
+            <input matInput formControlName="firstName" placeholder="Nombre" (keypress)="validateLettersOnly($event)">
+            <mat-error *ngIf="userForm.get('firstName')?.hasError('required')">
+              Introduce nombre
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="form-field">
+            <mat-label>Apellido paterno</mat-label>
+            <input matInput formControlName="paternalLastName" placeholder="Apellido Paterno"
+              (keypress)="validateLettersOnly($event)">
+            <mat-error *ngIf="userForm.get('paternalLastName')?.hasError('required')">
+              Introduce apellido paterno
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="form-field">
+            <mat-label>Apellido materno</mat-label>
+            <input matInput formControlName="maternalLastName" placeholder="Apellido Materno"
+              (keypress)="validateLettersOnly($event)">
+            <mat-error *ngIf="userForm.get('maternalLastName')?.hasError('required')">
+              Introduce apellido materno
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="form-field">
+            <mat-label>Correo electrónico</mat-label>
+            <input matInput formControlName="email" type="email" placeholder="Correo electrónico">
+            <mat-error *ngIf="userForm.get('email')?.hasError('required')">
+              Introduce correo
+            </mat-error>
+            <mat-error *ngIf="userForm.get('email')?.hasError('email')">
+              El formato del correo es inválido
+            </mat-error>
+            <mat-error *ngIf="userForm.get('email')?.hasError('emailExists')">
+              El correo ya está registrado
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="form-field">
+            <mat-label>Teléfono</mat-label>
+            <input matInput formControlName="phone" placeholder="+52 1234567890" mask="+00 000000000000000"
+              [validation]="false" [dropSpecialCharacters]="false" />
+
+            <mat-error *ngIf="userForm.get('phone')?.hasError('required')">
+              Introduce teléfono
+            </mat-error>
+            <mat-error *ngIf="userForm.get('phone')?.hasError('invalidPhone')">
+              El formato del teléfono no es válido
+            </mat-error>
+            <mat-error *ngIf="
+              userForm.get('phone')?.hasError('invalidPhoneLength') &&
+              (userForm.get('phone')?.dirty || userForm.get('phone')?.touched) &&
+              userForm.get('phone')?.value?.trim() !== ''
+              ">
+              Debe tener entre 10 y 15 dígitos (sin contar +00)
+            </mat-error>
+
+          </mat-form-field>
+        </div>
+
+        <!-- Segunda fila: 3 campos + 2 botones -->
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="form-field">
+            <mat-label>Contraseña</mat-label>
+
+            <input matInput [type]="hidePassword ? 'password' : 'text'" formControlName="password"
+              placeholder="Contraseña" autocomplete="new-password">
+
+            <button mat-icon-button matSuffix (click)="hidePassword = !hidePassword"
+              [attr.aria-label]="'Toggle password visibility'" [attr.aria-pressed]="!hidePassword" type="button">
+              <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+            </button>
+
+            <!-- Errores -->
+            <mat-error *ngIf="userForm.get('password')?.hasError('required')">
+              Introduce contraseña
+            </mat-error>
+            <mat-error *ngIf="userForm.get('password')?.hasError('minlength')">
+              La contraseña debe tener al menos 8 caracteres
+            </mat-error>
+            <mat-error *ngIf="userForm.get('password')?.hasError('pattern')">
+              Debe contener mayúscula, minúscula, número y símbolo
+            </mat-error>
+          </mat-form-field>
+
+
+          <mat-form-field appearance="outline" class="form-field">
+            <mat-label>Confirmar contraseña</mat-label>
+            <input matInput type="password" formControlName="passwordConfirmation"
+              [errorStateMatcher]="confirmPasswordMatcher" placeholder="Confirmar contraseña" />
+
+            <!-- Error si está vacío -->
+            <mat-error *ngIf="userForm.get('passwordConfirmation')?.hasError('required')">
+              Debes confirmar la contraseña
+            </mat-error>
+
+            <mat-error *ngIf="userForm.hasError('mismatch') &&
+                    userForm.get('password')?.value &&
+                    userForm.get('passwordConfirmation')?.value &&
+                    (userForm.get('passwordConfirmation')?.dirty || formSubmitted)">
+              Las contraseñas no coinciden
+            </mat-error>
+
+
+          </mat-form-field>
+
+
+          <mat-form-field appearance="outline" class="form-field">
+            <mat-label>Rol</mat-label>
+            <mat-select formControlName="role" placeholder="Selecciona Rol">
+              <mat-option *ngFor="let option of roleOptions" [value]="option.value">
+                {{ option.label }}
+              </mat-option>
+            </mat-select>
+            <mat-error *ngIf="userForm.get('role')?.hasError('required')">
+              El rol es obligatorio
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="form-field">
+            <mat-select formControlName="state" placeholder="Activo">
+              <mat-option *ngFor="let option of stateOptions" [value]="option.value">
+                {{ option.label }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <!-- Botones alineados con los campos -->
+
+        </div>
+
+        <div class="action-buttons" style="display: flex; gap: 12px; justify-content: flex-end;">
+          <button mat-raised-button color="accent" type="submit" class="btn-save">
+            {{ isEditing ? 'Actualizar' : 'Agregar' }}
+          </button>
+          <button mat-raised-button color="warn" class="btn-cancel" type="button" (click)="onCancel()">Cancelar</button>
+        </div>
+
+      </form>
+
+      <!-- Mensajes -->
+      <div *ngIf="successMessage" class="success-msg">{{ successMessage }}</div>
+      <div *ngIf="!successMessage && errorMessage" class="error-msg">{{ errorMessage }}</div>
+    </div>
+
+    <!-- Filtros con estilo conservado -->
+    <div class="filters-container" [formGroup]="searchForm">
+      <div class="filter-group">
+        <mat-label class="custom-filter-label">Buscar por:</mat-label>
+        <mat-form-field appearance="outline" class="mat-mdc-form-field filter-select">
+          <mat-select formControlName="filterKey" placeholder="Seleccionar">
+            <mat-option *ngFor="let option of filterKeyOptions" [value]="option.value">
+              {{ option.label }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="search-input">
+          <input matInput formControlName="filterValue" placeholder="Buscar...">
+        </mat-form-field>
+      </div>
+
+      <div class="filter-group">
+        <mat-label class="custom-filter-label">Filtrar por:</mat-label>
+
+        <mat-form-field appearance="outline" class="filter-select">
+          <mat-select [formControl]="stateFilterControl" placeholder="Todos">
+            <mat-option *ngFor="let option of stateFilterOptions" [value]="option.value">
+              {{ option.label }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+    </div>
+
+    <!-- Tabla con estilo conservado -->
+    <div class="table-container desktop-table">
+      <div class="scroll-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th (click)="toggleSort('id')" class="sortable">
+                ID
+                <mat-icon class="sort-icon" [ngClass]="{ active: sortField === 'id', inactive: sortField !== 'id' }">
+                  {{ sortField === 'id' ? (sortDirection === 'asc' ? 'arrow_upward' : 'arrow_downward') : 'arrow_upward'
+                  }}
+                </mat-icon>
+              </th>
+
+              <th (click)="toggleSort('firstName')" class="sortable">
+                Nombre
+                <mat-icon class="sort-icon"
+                  [ngClass]="{ active: sortField === 'firstName', inactive: sortField !== 'firstName' }">
+                  {{ sortField === 'firstName' ? (sortDirection === 'asc' ? 'arrow_upward' : 'arrow_downward') :
+                  'arrow_upward' }}
+                </mat-icon>
+              </th>
+              <th>Email</th>
+              <th>Teléfono</th>
+              <th>Rol</th>
+              <th>Estado</th>
+              <th *ngIf="canDelete">Acciones</th>
+            </tr>
+          </thead>
+          <tbody *ngIf="users.length > 0">
+            <tr *ngFor="let user of users">
+              <td>{{ user.id }}</td>
+              <td>{{ user.firstName }} {{ user.paternalLastName }} {{ user.maternalLastName }}</td>
+              <td>{{ user.email }}</td>
+              <td>{{ formatPhone(user.phone) }}</td>
+              <td>{{ getRoleName(user.role.name) }}</td>
+              <td>{{ getStateName(user.state) }}</td>
+              <td *ngIf="canDelete">
+                <div class="action-buttons">
+                  <button *ngIf="canUpdate" class="btn-edit" (click)="onEdit(user)" matTooltip="Editar"
+                    matTooltipPosition="above">
+                    <mat-icon>edit</mat-icon>
+                  </button>
+                  <button *ngIf="canDelete" class="btn-delete" (click)="confirmDelete(user)"
+                    [matTooltip]="getDeleteTooltip(user)" matTooltipPosition="above"
+                    [disabled]="isDeleteDisabled(user)">
+                    <mat-icon>delete</mat-icon>
+                  </button>
+
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Cards para móvil -->
+    <div class="mobile-cards">
+      <div class="user-card" *ngFor="let user of users">
+        <div class="card-header">
+          <h4>{{ user.firstName }} {{ user.paternalLastName }}</h4>
+          <span class="user-id">#{{ user.id }}</span>
+        </div>
+        <div class="card-content">
+          <div class="info-row">
+            <strong>Email:</strong> {{ user.email }}
+          </div>
+          <div class="info-row">
+            <strong>Teléfono:</strong> {{ formatPhone(user.phone) }}
+          </div>
+          <div class="info-row">
+            <strong>Rol:</strong> {{ getRoleName(user.role.name) }}
+          </div>
+          <div class="info-row">
+            <strong>Estado:</strong> {{ getStateName(user.state) }}
+          </div>
+        </div>
+        <div class="card-actions">
+          <button *ngIf="canUpdate" class="btn-edit" (click)="onEdit(user)">
+            <mat-icon>edit</mat-icon> Editar
+          </button>
+          <button *ngIf="canDelete" class="btn-delete" (click)="confirmDelete(user)"
+            [disabled]="user.id === currentUserId">
+            <mat-icon>delete</mat-icon>
+            Eliminar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mensaje si no hay usuarios -->
+    <div *ngIf="users.length === 0" class="no-data">
+      <p>No se encontraron usuarios.</p>
+    </div>
+
+    <!-- Paginación -->
+    <!-- ...tu tabla o lista... -->
+
+    <app-paginacion [currentPage]="currentPage" [totalPages]="totalPages" [pageSize]="pageSize"
+      [pageSizeOptions]="pageSizeOptions" (pageChange)="onPageChange($event)"
+      (pageSizeChange)="onPageSizeChange($event)"></app-paginacion>
+
+  </main>
+</div>

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Generación de proyectos</title>
+</head>
+
+<body>
+
+<div class="container fade-in">
+    <div class="header">
+  <h2>GENERACIÓN DE PROYECTO</h2>
+  <p class="required-note">* Campos obligatorios</p>
+  <img src="assets/imagenes/logo-sin-fondo.png" style="height: 100px;" />
+</div>
+    
+    <form [formGroup]="reporteForm" (ngSubmit)="onSubmit()" #form="ngForm">
+        <div class="form-grid">
+            
+            <!-- Cliente -->
+            <mat-form-field appearance="outline" class="form-group">
+                <mat-label>Cliente</mat-label>
+                <mat-select formControlName="cliente">
+                    <mat-option value="">Seleccionar</mat-option>
+                    <mat-option value="cliente1">Aleática</mat-option>
+                    <mat-option value="cliente2">CAPUFE</mat-option>
+                </mat-select>
+                <mat-error *ngIf="reporteForm.get('cliente')?.touched">
+                    <ng-container *ngIf="reporteForm.get('cliente')?.hasError('required')">
+                        
+                        Selecciona un cliente
+                    </ng-container>
+                </mat-error>
+            </mat-form-field>
+
+            <!-- Ejecutora (readonly) -->
+            <mat-form-field appearance="outline" class="form-group">
+                <mat-label>Ejecutora</mat-label>
+                <input matInput formControlName="ejecutora" readonly />
+            </mat-form-field>
+
+            <!-- Obra -->
+            <mat-form-field appearance="outline" class="form-group">
+                <mat-label>Obra</mat-label>
+                <input matInput formControlName="obra" />
+                <mat-error *ngIf="reporteForm.get('obra')?.touched">
+                    <ng-container *ngIf="reporteForm.get('obra')?.hasError('required')">
+                         
+                        Introduce una obra
+                    </ng-container>
+                </mat-error>
+            </mat-form-field>
+
+            <!-- Contrato -->
+            <mat-form-field appearance="outline" class="form-group">
+                <mat-label>Contrato</mat-label>
+                <input matInput formControlName="contrato" />
+                <mat-error *ngIf="reporteForm.get('contrato')?.touched">
+                    <ng-container *ngIf="reporteForm.get('contrato')?.hasError('required')">
+                        
+                        Introduce un contrato
+                    </ng-container>
+                </mat-error>
+            </mat-form-field>
+
+            <!-- Tramo -->
+            <mat-form-field appearance="outline" class="form-group">
+                <mat-label>Tramo</mat-label>
+                <input matInput formControlName="tramo" />
+                <mat-error *ngIf="reporteForm.get('tramo')?.touched">
+                    <ng-container *ngIf="reporteForm.get('tramo')?.hasError('required')">
+                        Introduce un tramo
+                    </ng-container>
+                </mat-error>
+            </mat-form-field>
+
+            <!-- Km Inicio y Km Final en la misma línea -->
+            <div class="form-group km-range-group">
+                <mat-form-field appearance="outline">
+                    <mat-label>Km Inicio</mat-label>
+                    <input matInput type="number" formControlName="kmInicio" min="1"/>
+                    <mat-error *ngIf="reporteForm.get('kmInicio')?.touched">
+                    <ng-container *ngIf="reporteForm.get('kmInicio')?.hasError('required')">
+                        
+                        Introduce un kilometro inicial
+                    </ng-container>
+                    <ng-container *ngIf="reporteForm.get('kmInicio')?.hasError('positiveNumber')">
+                       
+                        El valor debe ser mayor a cero
+                    </ng-container>
+                    </mat-error>
+                </mat-form-field>
+                <mat-form-field appearance="outline">
+                    <mat-label>Km Final</mat-label>
+                    <input matInput type="number" formControlName="kmFinal" min="1"/>
+                    <mat-error *ngIf="reporteForm.get('kmFinal')?.touched">
+                    <ng-container *ngIf="reporteForm.get('kmFinal')?.hasError('required')">
+                        
+                        Introduce un kilometro final
+                    </ng-container>
+                    <ng-container *ngIf="reporteForm.get('kmFinal')?.hasError('positiveNumber')">
+                       
+                        El valor debe ser mayor a cero
+                    </ng-container>
+                    </mat-error>
+                </mat-form-field>
+            </div>
+
+            <!-- Carretera con Autocomplete -->
+            <mat-form-field appearance="outline" class="form-group">
+                <mat-label>Carretera</mat-label>
+                <input matInput formControlName="carretera" [matAutocomplete]="autoCarretera" />
+                <mat-autocomplete #autoCarretera="matAutocomplete">
+                    <mat-option *ngFor="let option of filteredCarreteras$ | async" [value]="option">
+                        {{ option }}
+                    </mat-option>
+                </mat-autocomplete>
+                <mat-error *ngIf="reporteForm.get('carretera')?.touched">
+                    <ng-container *ngIf="reporteForm.get('carretera')?.hasError('required')">
+                       
+                        Introduce una carretera
+                    </ng-container>
+                </mat-error>
+            </mat-form-field>
+
+            <!-- Fecha Cálculo -->
+            <mat-form-field appearance="outline" class="form-group">
+                <mat-label>Fecha de Cálculo</mat-label>
+                <input matInput [matDatepicker]="picker" formControlName="fechaCalculo" />
+                <mat-hint>DD/MM/AAAA</mat-hint>
+                <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+                <mat-datepicker #picker></mat-datepicker>
+                 <mat-error *ngIf="reporteForm.get('fechaCalculo')?.touched">
+                    <ng-container *ngIf="reporteForm.get('fechaCalculo')?.hasError('required')">
+                      
+                        Introduce o selecciona una fecha de cálculo
+                    </ng-container>
+                </mat-error>
+            </mat-form-field>
+
+            <!-- Tipo de Inspección con Autocomplete -->
+            <mat-form-field appearance="outline" class="form-group">
+                <mat-label>Tipo de Inspección</mat-label>
+                <input matInput formControlName="tipoInspeccion" [matAutocomplete]="autoTipoInspeccion" />
+                <mat-autocomplete #autoTipoInspeccion="matAutocomplete">
+                    <mat-option *ngFor="let option of filteredInspeccion$ | async" [value]="option">
+                        {{ option }}
+                    </mat-option>
+                </mat-autocomplete>
+                <mat-error *ngIf="reporteForm.get('tipoInspeccion')?.touched">
+                    <ng-container *ngIf="reporteForm.get('tipoInspeccion')?.hasError('required')">
+                        
+                        Introduce un tipo de Inspección
+                    </ng-container>
+                </mat-error>
+            </mat-form-field>
+
+            <!-- Medidas a evaluar -->
+            <mat-form-field appearance="outline" class="form-group">
+                <mat-label>Medidas a evaluar</mat-label>
+                <textarea matInput formControlName="medidas" rows="3"></textarea>
+                <mat-error *ngIf="reporteForm.get('medidas')?.touched">
+                    <ng-container *ngIf="reporteForm.get('medidas')?.hasError('required')">
+                       
+                        Introduce las medidas a evaluar
+                    </ng-container>
+                </mat-error>
+            </mat-form-field>
+
+            <!-- Cuerpo con Autocomplete -->
+            <mat-form-field appearance="outline" class="form-group">
+                <mat-label>Cuerpo/Sentido</mat-label>
+                <input matInput formControlName="cuerpo" [matAutocomplete]="autoCuerpo" />
+                <mat-autocomplete #autoCuerpo="matAutocomplete">
+                    <mat-option *ngFor="let option of filteredCuerpos$ | async" [value]="option">
+                        {{ option }}
+                    </mat-option>
+                </mat-autocomplete>
+                <mat-error *ngIf="reporteForm.get('cuerpo')?.touched">
+                    <ng-container *ngIf="reporteForm.get('cuerpo')?.hasError('required')">
+                        
+                        Introduce el cuerpo/sentido
+                    </ng-container>
+                </mat-error>
+            </mat-form-field>
+
+            <!-- Acotamiento y Ancho de Acotamiento en la misma línea -->
+            <div class="form-group acotamiento-group">
+                <mat-form-field appearance="outline">
+                    <mat-label>*Acotamiento</mat-label>
+                    <input matInput formControlName="acotamiento" />
+                    <mat-error *ngIf="reporteForm.get('acotamiento')?.touched">
+                    <ng-container *ngIf="reporteForm.get('acotamiento')?.hasError('required')">
+                        Introduce Acotamiento
+                    </ng-container>
+                    </mat-error>
+                </mat-form-field>
+                <mat-form-field appearance="outline">
+                    <mat-label>Ancho</mat-label>
+                    <input matInput type="number" formControlName="anchoAcotamiendo" min="1"/>
+                    <mat-error *ngIf="reporteForm.get('anchoAcotamiendo')?.touched">
+                    <ng-container *ngIf="reporteForm.get('anchoAcotamiendo')?.hasError('required')">
+                        Este campo es obligatorio
+                    </ng-container>
+                    <ng-container *ngIf="reporteForm.get('anchoAcotamiendo')?.hasError('positiveNumber')">
+                        El valor debe ser mayor a cero
+                    </ng-container>
+                    </mat-error>
+                </mat-form-field>
+            </div>
+
+            <!-- Tipo de Carril con Autocomplete -->
+            <mat-form-field appearance="outline" class="form-group">
+                <mat-label>Tipo de Carril</mat-label>
+                <input matInput formControlName="tipoCarril" [matAutocomplete]="autoTipoCarril" />
+                <mat-autocomplete #autoTipoCarril="matAutocomplete">
+                    <mat-option *ngFor="let option of filteredCarriles$ | async" [value]="option">
+                        {{ option }}
+                    </mat-option>
+                </mat-autocomplete>
+                <mat-error *ngIf="reporteForm.get('tipoCarril')?.touched">
+                    <ng-container *ngIf="reporteForm.get('tipoCarril')?.hasError('required')">
+                        Introduce el tipo de carril
+                    </ng-container>
+                </mat-error>
+            </mat-form-field>
+
+            <!-- Ancho Carril -->
+            <mat-form-field appearance="outline" class="form-group">
+                <mat-label>Ancho del Carril</mat-label>
+                <input matInput type="number" formControlName="anchoCarril" min="1" />
+                <mat-error *ngIf="reporteForm.get('anchoCarril')?.touched">
+                <ng-container *ngIf="reporteForm.get('anchoCarril')?.hasError('required')">
+                    Este campo es obligatorio
+                </ng-container>
+                <ng-container *ngIf="reporteForm.get('anchoCarril')?.hasError('positiveNumber')">
+                    El valor debe ser mayor a cero
+                </ng-container>
+                </mat-error>
+
+            </mat-form-field>
+
+            <!-- Apertura Grieta -->
+            <mat-form-field appearance="outline" class="form-group">
+                <mat-label>Apertura de Grieta Máxima</mat-label>
+             
+                <input matInput type="number" formControlName="aperturaGrieta" min="1"/>
+                    <mat-error *ngIf="reporteForm.get('aperturaGrieta')?.touched">
+                    <ng-container *ngIf="reporteForm.get('aperturaGrieta')?.hasError('required')">
+                        Este campo es obligatorio
+                    </ng-container>
+                    <ng-container *ngIf="reporteForm.get('aperturaGrieta')?.hasError('positiveNumber')">
+                        El valor debe ser mayor a cero
+                    </ng-container>
+                    </mat-error>
+            </mat-form-field>
+
+            <!-- Secciones 1, 2 y 3 en una misma línea -->
+            <div class="form-group secciones-group">
+                <mat-form-field appearance="outline">
+                    <mat-label>Sección 1</mat-label>
+                    <input matInput formControlName="seccion1" />
+                    <mat-error *ngIf="reporteForm.get('seccion1')?.touched">
+                    <ng-container *ngIf="reporteForm.get('seccion1')?.hasError('required')">
+                        Introduce la seccion 1
+                    </ng-container>
+                </mat-error>
+                </mat-form-field>
+                <mat-form-field appearance="outline">
+                    <mat-label>Sección 2</mat-label>
+                    <input matInput formControlName="seccion2" />
+                    <mat-error *ngIf="reporteForm.get('seccion2')?.touched">
+                    <ng-container *ngIf="reporteForm.get('seccion2')?.hasError('required')">                    
+                        Introduce la seccion 2
+                    </ng-container>
+                </mat-error>
+                </mat-form-field>
+                <mat-form-field appearance="outline">
+                    <mat-label>Sección 3</mat-label>
+                    <input matInput formControlName="seccion3" />
+                    <mat-error *ngIf="reporteForm.get('seccion3')?.touched">
+                    <ng-container *ngIf="reporteForm.get('seccion3')?.hasError('required')">  
+                        Introduce la seccion 3
+                    </ng-container>
+                </mat-error>
+                </mat-form-field>
+            </div>
+        </div>
+
+        <div class="buttons">
+        <button mat-raised-button color="primary" type="submit" class="btn-lg">
+            Generar Proyecto
+        </button>
+        <button mat-stroked-button color="warn" type="button" class="btn-lg" (click)="onCancel()">
+            Cancelar
+        </button>
+        </div>
+
+    </form>
+</div>
+
+</body>
+</html>

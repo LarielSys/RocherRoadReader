@@ -1,0 +1,291 @@
+<app-generar-proyecto *ngIf="showEditForm" [initialData]="selectedProject" [isEditMode]="true"
+                      (formSaved)="onProjectUpdate($event)" (cancel)="onEditCancel()"></app-generar-proyecto>
+
+<div class="container fade-in" *ngIf="!showEditForm" #formSection>
+  <div class="header">
+    <h2>CONSULTA DE PROYECTOS</h2>
+    <img src="assets/imagenes/logo-sin-fondo.png" style="height: 100px;"/>
+  </div>
+  <div class="filters-container" [formGroup]="searchForm">
+    <!-- Selección de campo a filtrar -->
+    <mat-form-field appearance="outline">
+      <mat-label>Buscar por</mat-label>
+      <mat-select formControlName="filterKey">
+        <mat-option *ngFor="let option of filterKeyOptions" [value]="option.value">
+          {{ option.label }}
+        </mat-option>
+      </mat-select>
+
+    </mat-form-field>
+
+    <!-- Campo dinámico: input o select -->
+    <mat-form-field appearance="outline" *ngIf="searchForm.value.filterKey">
+      <mat-label>Valor a buscar</mat-label>
+
+      <!-- Si se selecciona Cliente, mostrar dropdown con nombre -->
+      <mat-select *ngIf="searchForm.value.filterKey === 'clientId'" formControlName="filterValue">
+        <mat-option *ngFor="let client of clients" [value]="client.id">
+          {{ client.name }}
+        </mat-option>
+      </mat-select>
+
+      <!-- Para los demás campos, usar input normal -->
+      <input *ngIf="searchForm.value.filterKey !== 'clientId'" matInput formControlName="filterValue"/>
+    </mat-form-field>
+  </div>
+
+
+  <!-- Tabla desktop -->
+  <div class="table-container desktop-table">
+    <div class="scroll-wrapper">
+      <table class="data-table">
+        <thead>
+        <tr>
+          <th class="sortable" (click)="toggleSortById()">
+            ID
+            <mat-icon class="sort-icon">
+              {{ sortDirection === 'asc' ? 'arrow_upward' : 'arrow_downward' }}
+            </mat-icon>
+
+          </th>
+          <th>Cliente</th>
+          <th>Obra</th>
+          <th>Ejecutora</th>
+          <th>Tramo</th>
+          <th>Subtramo</th>
+          <th>Carretera</th>
+          <th>Tipo de Inspección</th>
+          <th>Cuerpo/Sentido</th>
+          <th>Carril</th>
+          <th>Apertura
+            <br>grieta mínima
+          </th>
+          <th>Capa Analizada</th>
+          <th>Contrato</th>
+          <th>Fecha Cálculo</th>
+          <th>Medidas a<br>Evaluar</th>
+          <th>Acotamiento</th>
+          <th>Seccionamiento</th>
+          <th>Creado por</th>
+          <th>Actualizado por</th>
+          <th>Archivos
+            <br>Adjuntos
+          </th>
+          <th>Reportes</th>
+          <th>Acciones</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr *ngFor="let project of projects">
+          <td>{{ project.id }}</td>
+          <td>{{ project.client.name }}</td>
+          <td>{{ project.work }}</td>
+          <td>{{ project.executor }}</td>
+          <td>{{ project.section }}</td>
+          <td>{{ project.kmStart }} km - {{ project.kmEnd }} km</td>
+          <td>{{ project.highwayRoad }}</td>
+          <td>{{ project.inspectionType }}</td>
+          <td>{{ project.direction }}</td>
+          <td>{{ project.lane }}, Ancho: {{ project.laneWidth }} cm</td>
+          <td>{{ project.maximumCrackOpening }} mm</td>
+          <td>{{ project.analyzedLayer }}</td>
+          <td>{{ project.contract || 'N/A' }}</td>
+          <td>{{ project.calculationDate ? (project.calculationDate | date:'dd/MM/yyyy') : 'N/A' }}</td>
+          <td>
+            <div style="display: flex; align-items: center; gap: 6px;" class="no-select">
+
+              <button
+                mat-icon-button
+                (mousedown)="$event.preventDefault()"
+                (click)="openMedidasModal(project.measuresToBeEvaluated)"
+                matTooltip="Ver completo"
+              >
+                <mat-icon>article</mat-icon>
+              </button>
+            </div>
+          </td>
+          <td>{{ project.dimensioning }}, Ancho: {{ project.width }} mm</td>
+          <td>{{ project.sectioning }}</td>
+          <td>{{ project.createdBy || 'N/A' }}</td>
+          <td>{{ project.updatedBy || 'N/A' }}</td>
+          <!-- Archivos Adjuntos -->
+          <td class="icon-cell">
+            <ng-container *ngIf="project.files.length > 0; else carpetaVacia">
+              <button mat-icon-button
+                      matTooltip="Ver archivos ({{ project.files.length }})"
+                      matBadge="{{ project.files.length }}"
+                      matBadgeColor="primary"
+                      (click)="openFilesModal(project.id)">
+                <mat-icon>folder</mat-icon>
+              </button>
+            </ng-container>
+
+            <ng-template #carpetaVacia>
+                                <span matTooltip="Sin archivos">
+                                <mat-icon color="warn" style="opacity: 0.6;">folder</mat-icon>
+                                </span>
+            </ng-template>
+          </td>
+
+          <td class="icon-cell">
+            <ng-container *ngIf="project.reports.length > 0; else sinReportes">
+              <button mat-icon-button
+                      matTooltip="Ver reportes ({{ project.reports.length }})"
+                      matBadge="{{ project.reports.length }}"
+                      matBadgeColor="accent"
+                      (click)="openReportsModal(project.id)">
+                <mat-icon>description</mat-icon>
+              </button>
+            </ng-container>
+
+            <ng-template #sinReportes>
+                                <span matTooltip="Sin reportes">
+                                <mat-icon color="warn" style="opacity: 0.6;">description</mat-icon>
+                                </span>
+            </ng-template>
+          </td>
+
+          <td>
+            <div class="action-buttons">
+              <button
+                mat-stroked-button
+                color="primary"
+                (click)="onGenerateReport(project.id)"
+                [disabled]="isLoading(project.id) || !project.files.length"
+                class="fixed-width-button">
+
+                <mat-spinner
+                  *ngIf="isLoading(project.id)"
+                  diameter="20"
+                  strokeWidth="3"
+                  class="button-spinner"></mat-spinner>
+
+                <span *ngIf="!isLoading(project.id)">Generar Reporte</span>
+                <span *ngIf="isLoading(project.id)">Generando...</span>
+              </button>
+
+              <button *ngIf="canUpdate" class="btn-edit" matTooltip="Editar" matTooltipPosition="above"
+                      (click)="onEdit(project)">
+                <mat-icon>edit</mat-icon>
+              </button>
+              <button *ngIf="canDelete" class="btn-delete" matTooltip="Eliminar" matTooltipPosition="above"
+                      (click)="confirmDelete(project)">
+                <mat-icon>delete</mat-icon>
+              </button>
+
+            </div>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Vista móvil -->
+  <div class="mobile-cards">
+    <div class="user-card" *ngFor="let project of projects">
+      <div class="card-header">
+        <h4>{{ project.work }}</h4>
+        <span>#{{ project.id }}</span>
+      </div>
+      <div class="card-content">
+        <!--<div><strong>ID:</strong> {{ project.id }}</div>-->
+        <div><strong>Cliente:</strong> {{ project.client.name }}</div>
+        <div><strong>Obra:</strong> {{ project.work }}</div>
+        <div><strong>Ejecutora:</strong> {{ project.executor }}</div>
+        <div><strong>Tramo:</strong> {{ project.section }}</div>
+        <div><strong>Subtramo:</strong> {{ project.kmStart }} km - {{ project.kmEnd }} km</div>
+        <div><strong>Carretera:</strong> {{ project.highwayRoad }}</div>
+        <div><strong>Tipo de Inspección:</strong> {{ project.inspectionType }}</div>
+        <div><strong>Cuerpo/Sentido:</strong> {{ project.direction }}</div>
+        <div><strong>Carril:</strong> {{ project.lane }}, Ancho: {{ project.laneWidth }} cm</div>
+        <div><strong>Apertura grieta mínima:</strong> {{ project.maximumCrackOpening }} mm</div>
+        <div><strong>Capa Analizada:</strong> {{ project.analyzedLayer }}</div>
+        <div><strong>Contrato:</strong> {{ project.contract || 'N/A' }}</div>
+        <div><strong>Fecha
+          Cálculo:</strong> {{ project.calculationDate ? (project.calculationDate | date:'dd/MM/yyyy') : 'N/A' }}
+        </div>
+        <div>
+          <strong>Medidas a Evaluar:</strong>
+          <button mat-icon-button type="button" (click)="openMedidasModal(project.measuresToBeEvaluated)"
+                  matTooltip="Ver medidas">
+            <mat-icon>article</mat-icon>
+          </button>
+        </div>
+        <div><strong>Acotamiento:</strong> {{ project.dimensioning }}, Ancho: {{ project.width }} mm</div>
+        <div><strong>Seccionamiento:</strong> {{ project.sectioning }}</div>
+        <div><strong>Creado por:</strong> {{ project.createdBy }}</div>
+        <div><strong>Actualizado por:</strong> {{ project.updatedBy }}</div>
+        <div class="file-section">
+          <strong>Archivos Adjuntos:</strong>
+          <button mat-icon-button
+                  [disabled]="!project.files.length"
+                  matTooltip="{{ project.files.length ? 'Ver archivos (' + project.files.length + ')' : 'Sin archivos' }}"
+                  matBadge="{{ project.files.length || '' }}"
+                  matBadgeColor="primary"
+                  (click)="openFilesModal(project.id)">
+            <mat-icon>{{ project.files.length ? 'folder' : 'folder_off' }}</mat-icon>
+          </button>
+        </div>
+        <div class="file-section">
+          <strong>Reportes:</strong>
+          <button mat-icon-button
+                  [disabled]="!project.reports.length"
+                  matTooltip="{{ project.reports.length ? 'Ver reportes (' + project.reports.length + ')' : 'Sin reportes' }}"
+                  matBadge="{{ project.reports.length || '' }}"
+                  matBadgeColor="accent"
+                  (click)="openReportsModal(project.id)">
+            <mat-icon>{{ project.reports.length ? 'description' : 'description_off' }}</mat-icon>
+          </button>
+        </div>
+
+
+      </div>
+      <div class="button-center">
+        <button
+          mat-stroked-button
+          color="primary"
+          (click)="onGenerateReport(project.id)"
+          [disabled]="isLoading(project.id) || !project.files.length"
+          class="mobile-generate-button"
+        >
+          <mat-spinner
+            *ngIf="isLoading(project.id)"
+            diameter="20"
+            strokeWidth="3"
+            class="button-spinner"
+          ></mat-spinner>
+
+          <span *ngIf="!isLoading(project.id)">Generar Reporte</span>
+          <span *ngIf="isLoading(project.id)">Generando...</span>
+        </button>
+      </div>
+
+      <div class="card-actions">
+        <div class="edit-delete-group">
+          <button *ngIf="canUpdate" class="btn-edit" (click)="onEdit(project)">Editar
+            <mat-icon>edit</mat-icon>
+          </button>
+          <button *ngIf="canDelete" class="btn-delete" (click)="confirmDelete(project)">Eliminar
+            <mat-icon>delete</mat-icon>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mensaje si no hay usuarios -->
+  <div *ngIf="projects.length === 0" class="no-data">
+    <p>No se encontraron proyectos.</p>
+  </div>
+
+  <app-paginacion
+    [currentPage]="currentPage"
+    [totalPages]="totalPages"
+    [pageSize]="pageSize"
+    [pageSizeOptions]="pageSizeOptions"
+    (pageChange)="onPageChange($event)"
+    (pageSizeChange)="onPageSizeChange($event)"
+  ></app-paginacion>
+
+</div>

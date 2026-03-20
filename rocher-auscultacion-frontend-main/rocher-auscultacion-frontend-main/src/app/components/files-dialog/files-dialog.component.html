@@ -1,0 +1,88 @@
+<h2 mat-dialog-title>Archivos adjuntos ({{ data.length }})</h2>
+<mat-dialog-content class="mat-typography">
+  <table mat-table [dataSource]="data">
+
+    <!-- Nombre -->
+    <ng-container matColumnDef="fileName">
+      <th mat-header-cell *matHeaderCellDef>Nombre</th>
+      <td mat-cell *matCellDef="let f">{{ f.fileName }}</td>
+    </ng-container>
+
+    <!-- Tamaño -->
+    <ng-container matColumnDef="size">
+      <th mat-header-cell *matHeaderCellDef>Tamaño</th>
+      <td mat-cell *matCellDef="let f">{{ f.fileSize / (1024*1024) | number:'1.0-2' }} MB</td>
+    </ng-container>
+
+    <!-- Estatus -->
+    <ng-container matColumnDef="status">
+      <th mat-header-cell *matHeaderCellDef>Estatus</th>
+      <td mat-cell *matCellDef="let f">
+        {{ statusTranslations[f.status] || f.status }}
+      </td>
+    </ng-container>
+
+    <!-- Porcentaje -->
+    <ng-container matColumnDef="percentage">
+      <th mat-header-cell *matHeaderCellDef>Porcentaje de subida</th>
+      <td mat-cell *matCellDef="let f">{{ f.percentage }}%</td>
+    </ng-container>
+
+    <!-- Fecha de Creación -->
+    <ng-container matColumnDef="createdAt">
+      <th mat-header-cell *matHeaderCellDef>Fecha de Creación</th>
+      <td mat-cell *matCellDef="let f">{{ fechaCreacionFormateada(f.createdAt) }}</td>
+    </ng-container>
+
+
+    <!-- Líneas -->
+    <ng-container matColumnDef="totalLines">
+      <th mat-header-cell *matHeaderCellDef>Num de Líneas</th>
+      <td mat-cell *matCellDef="let f">{{ f.totalLines }}</td>
+    </ng-container>
+
+    <!-- Imágenes -->
+    <ng-container matColumnDef="totalImages">
+      <th mat-header-cell *matHeaderCellDef>Num de Imágenes</th>
+      <td mat-cell *matCellDef="let f">{{ f.totalImages }}</td>
+    </ng-container>
+
+    <!-- Acción 
+    <div class="action-buttons">
+    <button mat-stroked-button color="primary">
+        Generar Reporte
+    </button>
+    <button *ngIf="canUpdate" class="btn-edit" matTooltip="Editar" matTooltipPosition="above" (click)="onEdit(project)">
+        <mat-icon>edit</mat-icon>
+    </button>
+    <button *ngIf="canDelete" class="btn-delete" matTooltip="Eliminar" matTooltipPosition="above" (click)="confirmDelete(project)">
+        <mat-icon>delete</mat-icon>
+    </button>
+
+</div> 
+-->
+    <ng-container matColumnDef="action">
+      <th mat-header-cell *matHeaderCellDef class="text-center">Acciones</th>
+
+      <td mat-cell *matCellDef="let f">
+        <div class="action-buttons">
+          <button mat-stroked-button color="primary" (click)="onDownloadFile(f)">
+            Descargar
+          </button>
+
+          <button *ngIf="canDelete" class="btn-delete" matTooltip="Eliminar" matTooltipPosition="above" (click)="confirmDeleteFile(f)">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </div>
+      </td>
+
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayed"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayed;"></tr>
+  </table>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close>Cerrar</button>
+</mat-dialog-actions>

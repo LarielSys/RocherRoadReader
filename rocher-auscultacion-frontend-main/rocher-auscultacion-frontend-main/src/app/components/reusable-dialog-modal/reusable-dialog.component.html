@@ -1,0 +1,22 @@
+<h2 mat-dialog-title class="dialog-title">{{ data.title || 'Información' }}</h2>
+<mat-dialog-content>
+  <p class="message-content">{{ data.message }}</p>
+</mat-dialog-content>
+
+
+<mat-dialog-actions align="end">
+  <ng-container *ngIf="data.showConfirmButtons; else simpleModal">
+    <button mat-button (click)="dialogRef.close(false)">
+      {{ data.cancelText || 'Cancelar' }}
+    </button>
+    <button mat-raised-button color="warn" (click)="dialogRef.close(true)">
+      {{ data.confirmText || 'Eliminar' }}
+    </button>
+  </ng-container>
+
+  <ng-template #simpleModal>
+    <button mat-raised-button color="primary" (click)="dialogRef.close()">
+      {{ data.buttonText || 'Aceptar' }}
+    </button>
+  </ng-template>
+</mat-dialog-actions>

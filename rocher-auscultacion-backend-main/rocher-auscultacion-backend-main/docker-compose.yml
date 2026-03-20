@@ -1,0 +1,46 @@
+services:
+  mariadb:
+    image: mariadb:11.4.5
+    container_name: mariadb
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: rocher
+      MYSQL_USER: rocher
+      MYSQL_PASSWORD: admin123
+    ports:
+      - "3306:3306"
+    volumes:
+      - mariadb_data:/var/lib/mysql
+      - ./sql/init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot"]
+      interval: 5s
+      timeout: 10s
+      retries: 30
+    restart: unless-stopped
+    command: --wait_timeout=28800 --interactive_timeout=28800
+
+  app:
+    build:
+      context: .
+      args:
+        - CACHE_BUSTER=${CURRENT_TIME}
+    container_name: spring-app
+    volumes:
+      - ./build/libs:/app/libs  # Mount your build directory
+    command: java -jar /app/libs/rocher.jar  # Update with your actual JAR n
+    depends_on:
+      mariadb:
+        condition: service_started
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mariadb://mariadb:3306/rocher?allowPublicKeyRetrieval=true&useSSL=false&connectTimeout=30000&socketTimeout=30000
+      SPRING_DATASOURCE_USERNAME: rocher
+      SPRING_DATASOURCE_PASSWORD: admin123
+      SPRING_JPA_HIBERNATE_DDL-AUTO: update
+      SPRING_DATASOURCE_HIKARI_CONNECTION_TIMEOUT: 60000
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+
+volumes:
+  mariadb_data:

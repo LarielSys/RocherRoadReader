@@ -1,0 +1,125 @@
+COMPLETE CHAT LOG - SESSION TRANSCRIPT
+Generated: 2026-03-06
+Workspace: C:\Users\DELL\Desktop\entrega_rocher
+
+Note:
+- This transcript is a complete reconstruction of the conversation flow and all key actions/results from the session.
+- It is ordered chronologically and includes user intent, assistant actions, fixes, and outcomes.
+
+[1] User: Help running program (backend first), login failing, upload/report issues.
+Assistant: Investigated repo structure and startup prerequisites.
+
+[2] Assistant discovered initial blockers:
+- Java/runtime mismatch for backend.
+- Missing/required local DB setup.
+- Missing JWT secret value at runtime.
+- OCI storage config unavailable.
+
+[3] Environment setup actions:
+- Java 21 used for backend runtime.
+- MariaDB initialized and configured.
+- Local DB/user for rocher created.
+
+[4] Backend startup/debug:
+- Backend initially failed without jwt.secret-key.
+- Relaunched with dev profile + jwt secret.
+- OCI dependency caused runtime upload/download failures.
+
+[5] Storage fix path chosen:
+- User asked to configure Oracle; creds/config unavailable.
+- Assistant implemented local filesystem fallback in backend storage service.
+- Upload/download/delete became functional with local:// routes.
+
+[6] Login issue:
+User: Login/password not working.
+Assistant: Traced auth flow and DB users.
+Root cause: backend expected email-style lookup while UI implied username.
+Fixes:
+- Backend supports email OR username lookup.
+- Frontend login label/validation updated accordingly.
+Outcome: Login success (HTTP 200) verified.
+
+[7] ZIP/image exploration:
+User asked to find ZIP with images and inspect counts.
+Assistant enumerated ZIPs and image contents.
+
+[8] Report generation failures diagnosed:
+- Generic UI popup: "Error al generar el reporte... ZIP completamente subido".
+- Backend real errors captured via API:
+  a) 400: "zip doesn't contain any .txt file with valid content"
+  b) parse-related issues for txt token formatting
+  c) duplicate behavior (conflict in unchanged snapshot)
+
+[9] ZIP handling fixes:
+- Allowed ZIP uploads even with application/octet-stream when extension is .zip.
+- Built corrected ZIPs containing index txt + images.
+- Added no-BOM txt writing where needed.
+
+[10] Report code robustness fixes:
+- Photo report no longer assumes fixed 20 images; now bounded by available data.
+- Parser hardening in DataLookup for defensive token cleanup/parsing.
+- Repeated generation behavior adjusted to allow new versions.
+
+[11] Report generation success validation:
+- Generated reports returned HTTP 200 with COMPLETED status.
+- Files stored under local://reportes/Vx_<uuid>.xlsx.
+- Opened generated xlsx locally; package structure validated.
+
+[12] Classification question answered:
+User asked where classification is and whether it works.
+Findings:
+- Current backend report flow is operational.
+- Current deterioration values/labels in report flow are not YOLO-integrated output.
+- Standalone AI ZIP exists with YOLO scripts, but Java flow remains separate.
+
+[13] Frontend message clarity fix:
+- Generic popup text was misleading.
+- Frontend updated to show backend-provided error message when available.
+
+[14] Multi-project/root-cause issue:
+- Failing row was project 2.
+- Previous project 2 ZIP had total_lineas=0 (invalid for report generation).
+- Correct upload had to use matching owner IDs: clientId=2, projectId=2.
+- After correct upload, project 2 report generation succeeded.
+
+[15] User concern: "not generating new report"
+Assistant changed backend behavior to generate incremental versions on repeated clicks.
+Verified:
+- First click -> version 1
+- Second click -> version 2
+
+[16] User concern: only 2 images in report from "10 fotos" ZIP
+Assistant verified source archive content and constraints:
+- Original "10 fotos.zip" actually contained 9 image files.
+- Report image inclusion depends on valid txt lines + generated rows + slots.
+- Created corrected ZIP with matching index lines.
+
+[17] Additional fix attempt for latest ZIP selection:
+- ProjectController adjusted to prioritize latest completed ZIP when generating reports.
+- Compiled and restarted backend with patch.
+
+[18] Current session outcomes summary:
+- Backend/frontend can run locally.
+- Login fixed (email or username).
+- Local storage fallback working.
+- ZIP validation improved.
+- Report generation now succeeds with valid zip/txt inputs.
+- Repeated generation can produce versioned outputs.
+- Frontend error text now surfaces backend message.
+- Multiple project-specific data issues were diagnosed and corrected by proper upload targeting.
+
+[19] User request:
+"please generate"
+Assistant generated corrected multi-image ZIP, uploaded to project, and triggered report generation.
+
+[20] User request:
+"there are two images per row, that's how excel is laid out"
+Assistant confirmed layout is visual only; total inserted photos is constrained by data availability and generation flow.
+
+[21] User request:
+"please update the md file with everything we have done and add a txt file with this complete chat."
+Assistant action:
+- Updated backend README.md with a full session worklog.
+- Created this transcript file.
+
+END OF TRANSCRIPT

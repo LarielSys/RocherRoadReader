@@ -1,0 +1,48 @@
+<div class="container fade-in">
+  <!-- Botón hamburguesa -->
+  <button class="hamburger" (click)="toggleSidebar()">
+    <span class="hamburger-line" [class.open]="sidebarOpen"></span>
+    <span class="hamburger-line" [class.open]="sidebarOpen"></span>
+    <span class="hamburger-line" [class.open]="sidebarOpen"></span>
+  </button>
+
+  <!-- Sidebar con clase condicional -->
+  <aside class="sidebar" [class.open]="sidebarOpen">
+    <div class="logo">Rocher<span>Auscultacion</span></div>
+    <nav>
+      <ul>
+      <li *ngIf="authService.hasReadAccess('USERS_MANAGEMENT_MODULE')" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+        <a [routerLink]="['/api/usuarios']" (click)="toggleSidebar()">Usuarios</a>
+      </li>
+      <li *ngIf="authService.hasCreateAccess('MEDIA_MANAGEMENT_MODULE')" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+        <a [routerLink]="['/api/carga-de-insumos']" (click)="toggleSidebar()">Carga de insumos</a>
+      </li>
+      <li *ngIf="authService.hasCreateAccess('PROJECTS_MANAGEMENT_MODULE')" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+        <a [routerLink]="['/api/generar-proyecto']" (click)="toggleSidebar()">Generación de Proyectos</a>
+      </li>
+      <li *ngIf="authService.hasReadAccess('PROJECTS_MANAGEMENT_MODULE')" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+        <a [routerLink]="['/api/consultar-proyectos']" (click)="toggleSidebar()">Consulta de Proyectos</a>
+      </li>  
+      <!--<li *ngIf="authService.hasReadAccess('REPORTS_MANAGEMENT_MODULE')" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+        <a [routerLink]="['/api/consultar-reportes']" (click)="toggleSidebar()">Consulta de Reportes</a>
+      </li>  -->
+      <li class="logout" (click)="authService.logout(); toggleSidebar()">Salir</li>
+    </ul>
+    </nav>
+  </aside>
+
+  <!-- Overlay para cerrar sidebar en móvil -->
+  <div class="sidebar-overlay" [class.active]="sidebarOpen" (click)="toggleSidebar()"></div>
+
+  <main class="main">
+    <div class="header">
+      <div>
+        <div *ngIf="authStatus() === 'authenticated'" class="user-info">
+          <span class="user-role">{{ getRoleName(roleName) }}</span> {{ user()?.user?.firstName }} {{ user()?.user?.maternalLastName }}
+        </div>
+      </div>
+    </div>
+
+    <router-outlet></router-outlet>
+  </main>
+</div>

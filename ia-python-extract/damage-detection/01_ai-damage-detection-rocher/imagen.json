@@ -1,0 +1,27 @@
+{
+  "id": 123,
+  "fileName": "example_image.jpg",
+  "idTramo": 456,
+  "latitud": 19.4326,
+  "longitud": -99.1332,
+  "damages": [
+    {
+      "id": 1,
+      "type": "crack",
+      "severity": "moderate",
+      "coordinates": [
+        { "x": 100, "y": 200 },
+        { "x": 150, "y": 250 }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "spalling",
+      "severity": "severe",
+      "coordinates": [
+        { "x": 200, "y": 300 },
+        { "x": 250, "y": 350 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+<div class="pagination-toolbar">
+  <div class="page-size-group">
+     <mat-label>Mostrar:</mat-label>
+
+    <mat-select 
+      [value]="pageSize" 
+      (selectionChange)="onPageSizeChange($event.value)"
+      class="compact-select">
+      <mat-option *ngFor="let option of pageSizeOptions" [value]="option.value">
+        {{ option.label }}
+      </mat-option>
+    </mat-select>
+  </div>
+
+  <div class="pagination-controls">
+    <button class="btn-pagination" (click)="previousPage()" [disabled]="currentPage === 0">
+      ◀ Anterior
+    </button>
+
+    <div class="page-jump-group">
+      <span class="pagination-info">Página</span>
+      <input 
+        type="number" 
+        name="page-input"
+        class="page-input"
+        [value]="currentPage + 1"
+        (keyup.enter)="goToPage($event)"
+        (blur)="goToPage($event)"
+        min="1"
+        [max]="totalPages"
+        #pageInput>
+      <span class="pagination-info">de {{ totalPages }}</span>
+    </div>
+
+    <button class="btn-pagination" (click)="nextPage()" [disabled]="currentPage + 1 >= totalPages">
+      Siguiente ▶
+    </button>
+  </div>
+</div>

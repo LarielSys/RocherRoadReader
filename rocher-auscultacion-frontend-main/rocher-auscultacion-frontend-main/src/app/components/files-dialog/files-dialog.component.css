@@ -1,0 +1,56 @@
+table {
+  min-width: 100%;
+}
+
+th {
+  text-transform: uppercase;
+  font-size: 12px;
+}
+.data-table th {
+  text-align: center;
+}
+
+::ng-deep .mat-dialog-content {
+  overflow-x: auto;
+  scroll-behavior: smooth;
+}
+.mat-dialog-content {
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding: 16px;
+}
+.text-center {
+  text-align: center;
+}
+
+
+.btn-delete {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.btn-delete {
+  background-color: #dc3545;
+  color: white;
+}
+
+.btn-delete:hover {
+  background-color: #c82333;
+  transform: translateY(-1px);
+  box-shadow: 0 3px 8px rgba(220, 53, 69, 0.3);
+}
+.action-buttons {
+  display: flex;
+  gap: 8px; /* espacio entre botones */
+  align-items: center;
+}

@@ -1,0 +1,230 @@
+.login-button {
+  width: 100%;
+  padding: 1rem;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 0;
+  font-size: 1.1rem;
+  min-height: 52px;
+  box-sizing: border-box;
+}
+
+.login-button:hover {
+  background-color: #0056b3;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+}
+
+.full-width {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.mat-mdc-form-field {
+  width: 100%;
+  margin-bottom: 0.5rem;
+  box-sizing: border-box;
+}
+
+.mat-mdc-form-field.mat-focused .mat-mdc-form-field-outline-thick,
+.mat-mdc-form-field.mat-focused .mat-mdc-floating-label {
+  color: #6b46c1;
+}
+
+.mat-mdc-form-field .mat-mdc-icon-button {
+  color: rgba(0, 0, 0, 0.54) !important;
+}
+
+.mat-mdc-form-field .mat-mdc-icon-button:hover {
+  color: rgba(0, 0, 0, 0.87) !important;
+  background-color: rgba(0, 0, 0, 0.04) !important;
+}
+
+.unix-login {
+  min-height: 100vh;
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-image: url('/assets/imagenes/carretera-background.webp');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding: 2rem 1rem;
+  box-sizing: border-box;
+}
+
+.login-container {
+  width: 100%;
+  max-width: 420px;
+  padding: 2.5rem 2rem;
+  background-color: rgba(255, 255, 255, 0.95);
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: auto;
+  overflow: hidden;
+  backdrop-filter: blur(8px);
+  margin: auto;
+}
+
+.login-logo {
+  display: block;
+  margin: 0 auto 1.5rem auto;
+  max-width: 100px;
+  height: auto;
+}
+
+.login-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 2rem;
+  word-wrap: break-word;
+}
+
+.form-group {
+  margin-bottom: 1rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.form-group:last-of-type {
+  margin-bottom: 1.5rem;
+}
+
+.alert {
+  padding: 0.75rem;
+  margin: 1rem 0 0 0;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  line-height: 1.3;
+  word-wrap: break-word;
+  box-sizing: border-box;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+.alert-error {
+  background-color: #ffebee;
+  border-left: 4px solid #f44336;
+  color: #d32f2f;
+}
+
+.alert-warning {
+  background-color: #fff8e1;
+  border-left: 4px solid #ffc107;
+  color: #ff8f00;
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease-in forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (max-width: 768px) {
+  .login-container {
+    max-width: 90%;
+    padding: 2rem;
+  }
+  .login-logo { max-width: 100px; }
+  .login-title { font-size: 1.5rem; }
+}
+
+@media (max-width: 480px) {
+  .unix-login { 
+    padding: 1.5rem 0.8rem;
+    align-items: center;
+  }
+  .login-container {
+    max-width: 95%;
+    padding: 2rem 1.5rem;
+    min-width: 300px;
+  }
+  .login-logo { max-width: 85px; }
+  .login-title { 
+    font-size: 1.4rem; 
+    margin-bottom: 1.8rem;
+  }
+  .login-button {
+    padding: 1rem;
+    font-size: 1.1rem;
+    min-height: 52px;
+  }
+  .alert {
+    font-size: 0.85rem;
+    padding: 0.7rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .unix-login { 
+    padding: 0.5rem;
+  }
+  .login-container { 
+    padding: 1.5rem;
+    max-width: 98%;
+    min-width: 280px;
+  }
+  .login-logo { max-width: 70px; }
+  .login-title { 
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+  }
+  .alert {
+    font-size: 0.75rem;
+    padding: 0.5rem;
+    line-height: 1.2;
+  }
+}
+
+@media (max-width: 320px) {
+  .login-container {
+    padding: 1.2rem;
+    max-width: 98%;
+    min-width: 250px;
+  }
+  .login-title {
+    font-size: 1.1rem;
+    margin-bottom: 0.8rem;
+  }
+  .login-button {
+    padding: 0.8rem;
+    font-size: 1rem;
+  }
+  .alert {
+    font-size: 0.7rem;
+    padding: 0.4rem;
+  }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .unix-login {
+    align-items: flex-start;
+    padding-top: 1rem;
+    overflow-y: auto;
+  }
+  .login-container {
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+  }
+  .login-logo { max-width: 60px; }
+  .login-title { 
+    font-size: 1.1rem;
+    margin-bottom: 0.8rem;
+  }
+}

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carga de Insumos</title>
+ 
+</head>
+<body>
+  <div class="container fade-in">
+    <div class="header">
+      <h2>GENERACIÓN DE PROYECTO DE AUSCULTACIÓN</h2>
+      <img src="assets/imagenes/logo-sin-fondo.png" style="height: 100px;" />
+    </div>
+
+    <form>
+      <div class="grid-container">
+        <div class="form-group">
+          <label>*Cliente</label>
+          <div class="input-wrapper">
+            <select>
+              <option value="" disabled selected hidden>Seleccionar cliente</option>
+              <option value="aleatica">Aleática</option>
+              <option value="capufe">CAPUFE</option>
+            </select>
+            <small class="text-danger">El cliente es obligatorio</small>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Ejecutora</label>
+          <div class="input-wrapper">
+            <input value="Rocher Ingeniería S.A de C.V." readonly />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>*Obra</label>
+          <div class="input-wrapper">
+            <input type="text" placeholder="Introducir texto" />
+            <small class="text-danger">La obra es obligatoria</small>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Contrato</label>
+          <div class="input-wrapper">
+            <input type="text" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>*Tramo</label>
+          <div class="input-wrapper">
+            <input type="text" placeholder="Introducir texto" />
+            <small class="text-danger">El tramo es obligatorio</small>
+          </div>
+        </div>
+
+        <div class="form-group-inline">
+          <label>*Subtramo</label>
+          <div class="inputs-container">
+            <div class="input-wrapper-inline">
+              <input type="text" placeholder="km inicial" />
+              <small class="text-danger">Requerido</small>
+            </div>
+            <div class="input-wrapper-inline">
+              <input type="text" placeholder="km final" />
+              <small class="text-danger">Requerido</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>*Carretera</label>
+          <div class="input-wrapper">
+            <select>
+              <option value="" disabled selected>Seleccionar</option>
+              <option value="circuito-exterior">Circuito Exterior Mexiquense</option>
+              <option value="autopista-perote">Autopista Perote</option>
+            </select>
+            <small class="text-danger">La carretera es obligatoria</small>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Fecha de Cálculo</label>
+          <div class="input-wrapper">
+            <input type="date" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>*Tipo de Inspección</label>
+          <div class="input-wrapper">
+            <select>
+              <option value="" disabled selected>Seleccionar</option>
+              <option value="rigidos">Pavimentos Rígidos</option>
+              <option value="flexibles">Pavimentos Flexibles</option>
+            </select>
+            <small class="text-danger">Este campo es obligatorio</small>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>*Medidas a evaluar</label>
+          <div class="input-wrapper">
+            <input type="text" />
+            <small class="text-danger">Obligatorio</small>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>*Cuerpo/Sentido</label>
+          <div class="input-wrapper">
+            <select>
+              <option value="" disabled selected>Seleccionar</option>
+              <option value="izquierdo">Izquierdo</option>
+              <option value="derecho">Derecho</option>
+            </select>
+            <small class="text-danger">Obligatorio</small>
+          </div>
+        </div>
+
+        <div class="form-group-inline">
+          <label>*Acotamiento</label>
+          <div class="inputs-container">
+            
+            <div class="input-wrapper">
+            <select>
+              <option value="" disabled selected>Seleccionar</option>
+              <option value="con">Con</option>
+              <option value="sin">Sin</option>
+            </select>
+            <small class="text-danger">Obligatorio</small>
+          
+            </div>
+            <div class="input-wrapper-inline">
+              <input type="text" placeholder="km final" />
+              <small class="text-danger">Requerido</small>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="form-group">
+          <label>*Tipo carril</label>
+          <div class="input-wrapper">
+            <select>
+              <option value="" disabled selected>Seleccionar</option>
+              <option value="central">Central</option>
+              <option value="lateral">Lateral</option>
+            </select>
+            <small class="text-danger">Obligatorio</small>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>*Ancho</label>
+          <div class="input-wrapper">
+            <input type="text" />
+            <small class="text-danger">Obligatorio</small>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>*Apertura grieta máx</label>
+          <div class="input-wrapper">
+            <input type="text" />
+            <small class="text-danger">Obligatorio</small>
+          </div>
+        </div>
+
+        <div class="form-group-inline">
+          <label>*Seccionamiento</label>
+          <div class="inputs-container">
+            <div class="input-wrapper-inline">
+              <input type="text" />
+              <small class="text-danger">Req.</small>
+            </div>
+            <div class="input-wrapper-inline">
+              <input type="text" />
+              <small class="text-danger">Req.</small>
+            </div>
+            <div class="input-wrapper-inline">
+              <input type="text" />
+              <small class="text-danger">Req.</small>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="buttons">
+        <button type="submit" class="btn-primary">Generar Proyecto</button>
+      </div>
+    </form>
+  </div>
+</body>
+</html>
